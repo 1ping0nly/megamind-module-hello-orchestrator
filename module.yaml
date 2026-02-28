@@ -1,0 +1,28 @@
+name: hello-orchestrator
+version: 0.1.0
+description: Demonstrates agent-agent collaboration by discovering and invoking other modules
+
+tags: [example, orchestration]
+
+agent:
+  systemPrompt: prompts/system.md
+  model: claude-sonnet-4-20250514
+  maxTurns: 10
+  maxCostUsd: 0.25
+
+  session:
+    persistence: false
+
+skills:
+  - name: discover-and-greet
+    description: Discover available agents and ask one for a fun fact
+    prompt: prompts/skills/discover-and-greet.md
+    triggers:
+      - type: manual
+      - type: chat
+
+  - name: multi-fact
+    description: Collect fun facts from multiple agents on a theme
+    prompt: prompts/skills/multi-fact.md
+    triggers:
+      - type: manual
